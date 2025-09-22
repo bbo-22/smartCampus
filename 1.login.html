@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>登录</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/全景轮播.css">
+    <script src="js2/echarts.js"></script>
+    <script src="js2/echarts-gl.min.js"></script>
+    <script src="js2/world.js"></script>
+    <script src="js2/jquery/jQuery-2.2.0.min.js"></script>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+    }
+    #title{
+        position: absolute;
+        width: 200px;
+        height: 100px;
+        top: 8px;
+        left: 10px;
+        z-index: 200;
+        box-sizing: border-box;
+    }
+    #info{
+        position: absolute;
+        width: 200px;
+        height: 100px;
+        top: -52px;
+        left: 102px;
+        z-index: 200;
+    }
+    </style>
+</head>
+
+<body>
+    <div id="title">
+        <div style="width: 186px;height: 60px;background-image: url('img/img26.png');background-repeat: no-repeat;margin-top: 10px;"></div>
+    </div>
+    
+  
+    <div class="container1">
+        <div id="slide">
+            
+            <div class="item" style="background-image:url('img/v1.jpg')"></div>
+            <div class="item" style="background-image:url('img/3.jpg')"></div>
+            <div class="item" style="background-image:url('img/v2.jpg')"></div>
+            <div class="item" style="background-image:url('img/4.jpg')"></div>
+            <div class="item" style="background-image:url('img/5.jpg')"></div>
+            <div class="item" style="background-image:url('img/v3.jpg')"></div>
+        </div>
+        <div class="buttons">
+            <div class="left">
+                <上一张</div>
+                    <div class="center" id="downloadBtn">下载壁纸</div>
+                    <div class="right_next">下一张></div>
+            </div>
+        </div>
+    </div>
+    <div class="content">
+        <div id="info">
+            <h2 style="width:240px ;color:#fff;margin-left: 200px;margin-top: 1px;"><strong>智慧校园综合服务平台</strong></h2>
+            <p style="width:280px ;color:#fff;margin-left: 181px;margin-top: 1px;"><small>Smart Campus Integrated Service Platform</small></p>
+        </div>
+        <div class="left">
+            <p>WEATHER STATION</p>
+            <div id="earth"></div>
+        </div>
+        <div class="middle">
+            <form id="myform">
+                <div class="login">
+                    <input type="text" placeholder="请输入登录名" id="account" />
+                </div>
+                <div class="login">
+                    <input type="password" placeholder="请输入密码" id="password" />
+                </div>
+            </form>
+
+        </div>
+        <div class="right">
+            <div id="btn" title="Login">
+                <div class="btn0"></div>
+                <div class="btn1"></div>
+                <div class="btn2"></div>
+            </div>
+        </div>
+    </div>
+    <div class="warning" style="display: none;">
+        <span>×</span>PASSWORD ERROR, PLEASE RE-ENTER PASSWORD
+    </div>
+
+    
+    <script>
+        var earth = echarts.init(document.getElementById('earth'));
+        //自制纹理贴图
+        var canvas = document.createElement('canvas');
+        var mapChart = echarts.init(canvas, null, {
+            width: 4096, height: 2048
+        });
+        mapChart.setOption({
+            backgroundColor: 'rgba(50,112,186,0.8)',
+            series: [
+                {
+                    type: 'map',
+                    map: 'world',
+                    // 绘制完整尺寸的 echarts 实例
+                    top: 0, left: 0,
+                    right: 0, bottom: 0,
+                    boundingCoords: [[-180, 90], [180, -90]],
+                    itemStyle: {
+                        normal: {
+                            areaColor: 'rgba(176,203,37,.5)',
+                            borderColor: 'rgb(0,0,0)'
+                        },
+                        emphasis: {
+                            areaColor: 'rgba(176,203,37,1)',
+                            
+                        }
+                    }
+                }
+            ]
+        });
+        var option = {
+            globe: {
+                baseTexture: mapChart,
+                viewControl: {
+                    rotateSensitivity: 0,
+                    panSensitivity: 0,
+                    zoomSensitivity: 0
+                }
+            }
+        };
+        earth.setOption(option);
+        //登录
+
+        // 点击按钮时执行逻辑
+    $('#btn').on('click', function () {
+        login();
+    });
+
+    // 监听键盘按键事件
+    $(document).on('keydown', function (event) {
+        // 检查是否按下了 Enter 键（keyCode 13）
+        if (event.key === 'Enter') {
+            login();
+        }
+    });
+
+    // 登录函数，将登录逻辑抽象为一个函数，供点击和键盘事件复用
+    function login() {
+        var account = $('#account').val();
+        var password = $('#password').val();
+        if (account === '' || password === '') {
+            $('.warning').show().addClass('bounceIn');
+            return;
+        }
+
+        if (account === '2112502075' && password === '1234567') {
+            window.location.href = "menu.html";
+        }
+    }
+
+
+
+    </script>
+        <script src="js2/全景轮播.js"></script>
+</body>
+
+</html>

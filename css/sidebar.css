@@ -1,0 +1,50 @@
+.sidebar {
+    opacity: 50%;
+    padding-top: 50px;
+    margin-left: 0px;
+    position: fixed;
+    top: 1%;
+    width: 210px;
+    height: 59%;
+    background-color:  rgb(51, 122, 183);
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.side {
+    width: 50px;
+    overflow: hidden;
+}
+
+/*靠边*/
+.sidebar ul {
+    margin: 0;
+    padding: 0;
+}
+
+/*去点*/
+.sidebar ul li {
+    list-style: none;
+}
+
+/*去下划线*/
+.sidebar ul li a {
+    height: 80px;
+    width: 100%;
+    line-height: 80px;
+    text-align: center;
+    display: block;
+}
+#tooltip{
+    opacity: 70%;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+    
+}
+.sidebar ul li a:hover {
+    background: #0297fa;
+}
+.a{
+    display: none;
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>菜单页</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/初始化.css">
+    
+    <script src="js2/jquery/jQuery-2.2.0.min.js"></script>
+     <!-- 1、导入mapbox的依赖 -->
+     <script src="https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.js"></script>
+     <link
+     href="https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.css"
+     rel="stylesheet"
+     />
+     <!--  2、导入token  一定要在最后面 -->
+     <script >
+     const token='pk.eyJ1IjoiYm9ibzEtIiwiYSI6ImNsNXFrZjV1YTEwcHAzanBjcHV3bXRsZGwifQ.siYMrhx7d93HtiQHE61vcw'
+     mapboxgl.accessToken = token
+     </script>
+     <style>
+     * {
+         margin: 0;
+         padding: 0;
+     }
+     #map {
+         width: 100vw;
+         height: 100vh;
+         position: relative;
+     }
+     </style>
+</head>
+
+<body>
+    <div id="map"></div>
+       
+    <div class="container">
+        <li style="--t:25%;">
+            <a href="#">
+                <i class="fa fa-home" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li style="--t:50%;">
+            <a href="#">
+                <i class="fa fa-th-large" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li style="--t:75%;">
+            <a href="#">
+                <i class="fa fa-sign-out" aria-hidden="true"></i>
+            </a>
+        </li>
+        <div class="top"></div>
+        <div class="middle"></div>
+        <div class="bottom"></div>
+    </div>
+</body>
+
+
+<script>
+    $(".container").hide()
+
+     // 3、实力化地图容器
+     const map = new mapboxgl.Map({
+        // 挂载map到对应的DOM元素上面
+        container: 'map',
+        // style: 'mapbox://styles/mapbox/dark-v11',
+        // style: 'mapbox://styles/mapbox/streets-v12',
+        style: 'mapbox://styles/mapbox/outdoors-v12',
+        zoom: 1,
+        projection: 'globe',
+      })
+      map.on('style.load', () => {
+        map.setFog({})
+      })
+
+      
+      function rotateMap(){
+        let zoom = map.getZoom();
+        if(zoom<4){
+          let center= map.getCenter()
+          let lng = center. lng;//经度
+          lng= lng+10;
+          center.lng = lng;
+          map.easeTo({center,duration:3000,easing:(n)=>n})
+        } 
+      }
+      //map旋转结束之后,触发moveend事件
+      map.on("moveend",()=>{
+         rotateMap();
+      })
+      rotateMap();
+
+    
+    setTimeout(()=>{
+      $('.small').fadeIn(1500)
+        map.flyTo({
+            center:[113.365797,23.052702],
+            zoom:15,
+            //pitch==90,视角从水平显示
+            pitch:75,
+            //飞行速度,默认1
+            spider:0.5,
+            essential: true //dong hua
+        }, { moveend: "SITE_LIST_SHOW" });
+        $(".container").show()
+        // console.log(333)
+      },3500 )
+
+
+      let globalId;
+      
+       // 加载dem数字高程数据,可以实行三维的效果
+      
+
+       map.on("moveend", function (e) {
+              if (e.moveend && e.moveend == "SITE_LIST_SHOW") {
+                //to do something
+            //  console.log(666)
+             map.addSource('mapbox-dem', {
+          type: 'raster-dem',
+          url: 'mapbox://mapbox.terrain-rgb',
+          
+        //   url: 'mapbox://styles/mapbox/navigation-night-v1',
+          tileSize: 512,
+          maxZoom: 15,
+        })
+
+        map.setTerrain({
+          source: 'mapbox-dem',
+          exaggeration: 3,
+        })
+
+        map.setFog({
+        //   color:"#f8f0e3"
+            // color:'rgb(13,29,58)'
+            color:'rgb(43,100,173)'
+        })
+              }
+            });
+
+    
+    $('.container li:eq(1)').click(function(){
+        // window.open("导航.html?valus="+getval1 )
+        window.open('map.html')
+    })
+    $('.container li:eq(2)').click(function(){
+        // window.open("导航.html?valus="+getval1 )
+        window.open('1.login.html')
+    })
+
+
+    
+</script>
+
+</html>

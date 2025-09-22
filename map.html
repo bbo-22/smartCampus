@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>地图界面</title>
+
+    <link rel="stylesheet" href="js2/bstable/css/bootstrap.min.css">
+    <link href="css/zTreeStyle/zTreeStyle.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="js2/jQueryPage/src/jquery.page.css">
+    <link rel="stylesheet" href="css/base.css">
+    <script src="js2/time.js"></script>
+    <!-- 引入 layui.css -->
+    <link href="//unpkg.com/layui@2.9.16/dist/css/layui.css" rel="stylesheet">
+    <!-- 引入 layui.js -->
+    <script src="//unpkg.com/layui@2.9.16/dist/layui.js"></script>
+    <script src="js2/jquery/jQuery-2.2.0.min.js"></script>
+    <!-- <script type="text/javascript" src="http://code.jquery.com/jquery-3.5.1.js"></script> -->
+
+    <!-- 高德导航 -->
+    <link rel="stylesheet" href="https://a.amap.com/jsapi_demos/static/demo-center/css/demo-center.css" />
+    <script type="text/javascript">
+        window._AMapSecurityConfig = {
+            securityJsCode:'737b32b58695128ed45a72ccf0a10304',
+        }
+    </script>
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=14123cfbd498aef94513771fdd1a3828"></script>
+    <script src="https://a.amap.com/jsapi_demos/static/demo-center/js/demoutils.js"></script>
+    <!-- <script type="text/javascript" src="https://cache.amap.com/lbs/static/addToolbar.js"></script> -->
+
+    <!-- 引入 leaft脚本 -->
+    <!-- <script  type="text/javascript" include="echarts" src = "dist/leaflet/include-leaflet.js"></script>  -->
+    <script type="text/javascript" include="echarts"  src="dist/leaflet/include-leaflet.js" ></script>
+    <link rel="stylesheet" href="libs/leaflet/plugins/Leaflet.NavBar-master/src/Leaflet.NavBar.css">
+    <script src="libs/leaflet/plugins/leaflet-side-by-side/2.0.1/leaflet-side-by-side.min.js"></script>
+    <script src="libs/leaflet/plugins/leaflet.draw/leaflet.draw.js"></script>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+    <script src="libs/leaflet/plugins/Leaflet.NavBar-master/src/Leaflet.NavBar.js"></script>
+    <script src="libs/turf/6.5.0/turf.min.js"></script>
+
+    <script src="js2/randomcolor/randomColor.min.js"></script>
+    <script src="js2/sidebar.js"></script>
+    <script src="js2/map_control.js"></script>
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/mouseposition.css">
+
+    <script src="js2/coordtransform.js"></script>
+    
+  
+    <script src="js2/base.js"></script>
+    <script src="js2/echarts-all.js"></script>
+    <!-- <script src="js1/echarts.js"></script> -->
+
+    <script src="js2/jQueryPage/src/jquery.page.js"></script>
+
+    <script src="js2/ztree/jquery.ztree.all-3.5.js"></script>
+    <script src="js2/listTree.js"></script>
+
+  
+
+    <style>
+        * {
+            font-weight: 500;
+        }
+        .header .text_right{
+            width: 25%;
+            height: 7.0rem;
+            color: white;
+            font-size: large;
+        /*    border: 1px solid green;*/
+            text-align: center;
+            line-height: 83px;
+        }
+       
+    </style>
+</head>
+<body>
+<!--顶部-->
+<header class="header left">
+    <div class="left nav">
+        <ul>
+            <li ><i class="nav_1"></i><a href="dataview.html">数据概览</a> </li>
+            <li><i class="nav_2"></i><a href="videoContrl.html">校园监控</a> </li>
+            <li class="nav_active"><i class="nav_3"></i><a href="map.html"></a> </li>
+        </ul>
+    </div>
+    <div class="header_center left">
+        <h2><strong>智慧校园综合服务平台</strong></h2>
+        <p class="color_font"><small>Smart Campus Integrated Service Platform</small></p>
+    </div>
+    <div class="right nav text_right" id="time"></div>
+   
+</header>
+<!--内容部分-->
+<div class="map_con left" id="main_control">
+    <!--左侧地图-->
+    <div class="left map_left"  >
+        <div  class="map_box" id="map"></div>
+        <div class="map_top">
+            <ul>
+                <li class="two"><i class="glyphicon glyphicon-zoom-in"></i><a href="javascript:void (0)">缩小</a> </li>
+                <li class="three"><i class="glyphicon glyphicon-zoom-out"></i><a href="javascript:void (0)">放大</a> </li>
+                <li class="four"><i class="glyphicon glyphicon-screenshot"></i><a href="javascript:void (0)">对比</a> </li>
+                <li class="one"><i class="glyphicon glyphicon-pencil"></i><a href="javascript:void (0)">最佳路径</a> </li>
+                <li class="five"><i class="glyphicon glyphicon-search"></i><a href="javascript:void (0)">搜索</a> </li>
+                <li class="six"><i class="glyphicon glyphicon-wrench"></i><a href="javascript:void (0)">工具</a> </li>
+                <li class="seven"><i class="glyphicon glyphicon-fullscreen"></i><a href="javascript:void (0)">全屏</a> </li>
+            </ul>
+        </div>
+
+        <div class="energy-item energy-item-first"><!-- 坐标位置-->
+            <div class="energy-value" style="color: white;font-weight: bold;padding-right: 15px" > </div>
+        </div>
+
+        <div style="z-index:4100;position:absolute;top:23%" class="sidebar side "  >
+            <ul id="uul" >
+                <li><a id="tool_a1"  href="#"><img style=" background-color: #f0f0f0"   height="30px" width="30px" src="img/查看道路.svg"> <span  class="a">查看道路</span>  </a></li>
+                <li><a id="tool_a2"  href="#"><img style=" background-color: #f0f0f0"   height="30px" width="30px" src="img/教室使用情况.svg"> <span  class="a">教室使用情况可视化</span>  </a></li>
+                <li><a id="tool_a3" href="#"><img style="background-color: #f0f0f0" height="30px"  width="30px" src="img/热力图.svg"> <span class="a">建筑密度可视化</span></a> </li>
+                <li><a id="tool_a4" href="#"><img style="background-color: #f0f0f0" height="30px" width="30px" src="img/分布.svg"> <span class="a">就餐地分布可视化</span></a> </li>
+                <li><a id="tool_a5" href="#"><img style="background-color: #f0f0f0" height="30px" width="30px" src="img/住宿情况.svg"> <span class="a">住宿情况可视化</span></a> </li>
+            </ul>
+        </div>
+        <!-- 提示框 -->
+        <div id="tooltip" style="position: absolute; display: none; background-color:#337ab7; border: 1px solid #ccc; padding: 5px;"></div>
+
+        <div id="图层控件"  style="width: 50px;height: 50px;background-color:rgba(94, 152, 214,0); opacity: 100%;  padding: 0;z-index: 3000;position: absolute;right: 4px;top: 70%;">
+            <img  height="30px" width="30px" style="cursor: pointer;margin-left: 10px;left: 0px;margin-top: 10px;position: absolute" src="img/图层.svg">
+        </div>
+        <div id="map_select">
+            
+            <p><input type="checkbox" id="vec_map" checked><span>矢量图层</span></p>
+            <p><input type="checkbox" id="img_map"><span>影像图层</span></p>
+            <p><input type="checkbox" id="zhuji_map" checked><span>注记图层</span></p>
+            <div style="display: inline;position: relative; font-weight: bold;color: #508CB5;top: 5px"><p>校园地图透明度</p><div style="margin-top:10px;margin-right: 10px;margin-left: 10px;" id="slide"></div></div>
+        </div>
+    </div>
+
+
+    <div class="right map_right ">
+        <div class="map_right_top">
+            <ul><li class="li_active">访客情况</li>
+                <li>分类搜索</li>
+                <li>专题信息</li></ul>
+        </div>
+        <div class="map_con">
+            <div class="map_con_div" style="display: block" >
+                <div class="map_chart">
+
+                    <p id="char1" class="p_chart"></p>
+                </div>
+                <div class="div_any_child">
+                    <div class="table_p">
+                        <table>
+                            <thead><tr>
+                                <th>排名</th>
+                                <th>用户名</th>
+                                <th>总在线时长（分钟）</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr><td>1</td><td>2112502075</td><td>260.5</td></tr>
+                            <tr><td>2</td><td>3115621056</td><td>220.0</td></tr>
+                            <tr><td>3</td><td>2117214006</td><td>194.2</td></tr>
+                            <tr><td>4</td><td>3112301086</td><td>163.0</td></tr>
+                            <tr><td>5</td><td>2112506032</td><td>134.4</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="map_con_div" >
+                <p>
+                    <input type="text" placeholder="输入关键字" class="carNo_input" style="width: 75%;margin-left: 2%;"><input type="button" class="find_but"/>
+                </p>
+                <div class="map_work">
+                    <ul>
+                        <li class="1">
+                            <div class="img_div img_div01"></div>
+                            <div class="img_div_text">头条广大</div>
+                        </li>
+                        <li class="2">
+                            <div class="img_div img_div02"></div>
+                            <div class="img_div_text">媒体广大</div>
+                        </li>
+                        <li class="3">
+                            <div class="img_div img_div03"></div>
+                            <div class="img_div_text">教育教学</div>
+                        </li>
+                        <li  class="4">
+                            <div class="img_div img_div04"></div>
+                            <div class="img_div_text">科学研究</div>
+                        </li>
+                        <li  class="5">
+                            <div class="img_div img_div05"></div>
+                            <div class="img_div_text">学术动态</div>
+                        </li>
+                        <li class="6">
+                            <div class="img_div img_div06"></div>
+                            <div class="img_div_text">高水平大学建设</div>
+                        </li>
+                        <li  class="7">
+                            <div class="img_div img_div07"></div>
+                            <div class="img_div_text">学者风采</div>
+                        </li>
+                        <li  class="8">
+                            <div class="img_div img_div08"></div>
+                            <div class="img_div_text">招生信息</div>
+                        </li>
+                        <li class="9">
+                            <div class="img_div img_div09"></div>
+                            <div class="img_div_text">通知公告</div>
+                        </li>
+                    </ul>
+                    <div class="map_resList">
+                        <p class="set_list"><i class="list_i"></i> 查询结果：<span class="right"><i class="glyphicon glyphicon-backward back_i"></i><a href="javascript:void(0)" onclick="back()">返回 </a> </span></p>
+                        <ul>
+                            <li><p><strong>广州大学新闻网</strong><span class="right"><a href="https://news.gzhu.edu.cn/index.htm" title="主页" target="_blank" rel="noopener noreferrer"><img src="img/新闻网.png"> </a> </span></p>
+                                <p><a href="https://news.gzhu.edu.cn/info/1015/27087.htm" target="_blank" rel="noopener noreferrer"> 广州大学举行2024级研究生开学典礼</a></p></li>
+                            <li><p><strong>广州大学新闻网</strong><span class="right" target="_blank" rel="noopener noreferrer"><a href="https://news.gzhu.edu.cn/index.htm" title="主页" target="_blank" rel="noopener noreferrer"><img src="img/新闻网.png"> </a></span></p>
+                                <p><a href="https://news.gzhu.edu.cn/info/1015/27097.htm" target="_blank" rel="noopener noreferrer"> 启航新学年，共绘精彩开篇！</a></p></li>
+                            <li><p><strong>广州大学新闻网</strong><span class="right"><a href="https://news.gzhu.edu.cn/index.htm" title="主页" target="_blank" rel="noopener noreferrer"><img src="img/新闻网.png"> </a> </span></p>
+                                <p><a href="https://news.gzhu.edu.cn/info/1015/27107.htm" target="_blank" rel="noopener noreferrer"> 新途新梦启新程 活力飞扬展未来</a></p></li>
+                            <li><p><strong>广州大学新闻网</strong><span class="right"><a href="https://news.gzhu.edu.cn/index.htm" title="主页" target="_blank" rel="noopener noreferrer"><img src="img/新闻网.png"> </a> </span></p>
+                                <p><a href="https://news.gzhu.edu.cn/info/1015/26324.htm" target="_blank" rel="noopener noreferrer"> 奋力推动土木与交通学科高质量发展</a></p></li>
+                            <li><p><strong>广州大学新闻网</strong><span class="right"><a href="https://news.gzhu.edu.cn/index.htm" title="主页" target="_blank" rel="noopener noreferrer"><img src="img/新闻网.png"> </a> </span></p>
+                                <p><a href="https://news.gzhu.edu.cn/info/1015/26328.htm" target="_blank" rel="noopener noreferrer"> 我校开展系列活动庆祝党的生日</a></p></li>
+                        </ul>
+                        <div id="page"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="map_con_div">
+                <div class=" bow_shadow">
+                    <p>
+                        <input type="text" placeholder="输入关键字" class="carNo_input" style="width: 75%;margin-left: 2%;"><input type="button" class="find_but"/>
+                    </p>
+
+                    <p class="set_list"><i class="list_i"></i> 专题列表：</p>
+                    <p ><ul id="treeDemo" class="ztree"></ul></p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+
+</script>
+</body>
+</html>

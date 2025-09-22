@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>数据可视化</title>
+
+    <link rel="stylesheet" href="css/datachart.css">
+    <script src="js2/jquery/jQuery-2.2.0.min.js"></script>
+
+    <script>
+        $(function () {
+            $('.myscroll').myScroll({
+                speed: 60, //数值越大，速度越慢
+                rowHeight: 38 //li的高度
+            });
+        });
+        
+
+        $(document).ready(function () {
+            var whei = $(window).width()
+            $("html").css({ fontSize: whei / 22 });
+            $(window).resize(function () {
+                var whei = $(window).width();
+                $("html").css({ fontSize: whei / 22 })
+            });
+        });
+    </script>
+
+    <script src="./js2/2020年12个月累计确诊.js"></script>
+    <script src="./js2/testdata.js"></script>
+
+    <script src="js2/echarts.js"></script>
+
+    <script src="js2/fontscroll.js"></script>
+    <script src="js2/dataview.js"></script>
+
+
+    <style>
+        .header .text_right{
+            height: 1.5rem;
+            width: 25%;
+            color: white;
+            font-size: large;
+        /*    border: 1px solid green;*/
+            text-align: center;
+            margin-top: 29px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header left">
+        <div class="left nav">
+            <ul>
+                <li class="nav_active"><i class="nav_1"></i><a href="index.html">数据概览</a> </li>
+                <li ><i class="nav_2"></i><a href="videoContrl.html">校园监控</a> </li>
+                <li><i class="nav_3"></i><a href="map.html">地图界面</a> </li>
+            </ul>
+        </div>
+        <div class="header_center left">
+            <h2><strong>智慧校园综合服务平台</strong></h2>
+            <p class="color_font"><small>Smart Campus Integrated Service Platform</small></p>
+        </div>
+        <div class="right nav text_right" id="time"></div>
+       
+    </header>
+
+<div class="main">
+    <!--顶部-->
+
+    <div class="center">
+       
+        <div class="center-left fl">
+            <div class="left-top">
+                <!-- <h1 id="ceshi">数据可视化</h1> -->
+                <div class="title">新闻动态
+                    <!-- <p>科学防护  共渡难关</p> -->
+                </div>
+                <div class="echart wenzi">
+                    <div class="gun">
+                        <!-- <span>排名</span> -->
+                        <span>时间</span>
+                        <span>新闻</span>
+                    </div>
+                    <div id="FontScroll" class="myscroll">
+                        <ul>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <!-- <span>
+                                        <b>1</b>
+                                    </span> -->
+                                    <span>官方网站</span>
+                                    <span class="two" link="https://www.gzhu.edu.cn/index.htm">广州大学官方网站</a></span>
+                                </div>
+                            </li>
+                            
+
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <!-- <span>
+                                        <b>11</b>
+                                    </span> -->
+                                    <span>2024-09-10</span>
+                                    <span class="two"link="https://news.gzhu.edu.cn/info/1002/27357.htm">向教育强国迈进！我校师生学习热议全国教育大会精神</span>
+
+                                </div>
+                            </li>
+
+                            <li>
+                                <div class="fontInner clearfix" >
+                                    <!-- <span>
+                                        <b>2</b>
+                                    </span> -->
+                                    <span>2024-07-13</span>
+                                    <span class="two" link="https://news.gzhu.edu.cn/info/1002/26405.htm">阳光心灵 拥抱自我——我校教育学院师生赴平远开展心理健康知识与辅导技能培训</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <!-- <span>
+                                        <b>3</b>
+                                    </span> -->
+                                    <span>2024-07-12</span>
+                                    <span class="two" link="https://news.gzhu.edu.cn/info/1002/26416.htm">逐梦数学，盛夏启航——2024年教育数学中学生公益夏令营开幕</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <!-- <span>
+                                        <b>4</b>
+                                    </span> -->
+                                    <span>2024-07-11</span>
+                                    <span class="two" link="https://news.gzhu.edu.cn/info/1002/26405.htm">举行2024年春季学期本科教学工作总结会</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <!-- <span>
+                                        <b>5</b>
+                                    </span> -->
+                                    <span>2024-07-11</span>
+                                    <span class="two" link="https://news.gzhu.edu.cn/info/1002/26393.htm">深入学习贯彻习近平总书记在全国科技大会、国家科学技术奖励大会、两院院士大会上的重要讲话精神</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <!-- <span>
+                                        <b>6</b>
+                                    </span> -->
+                                    <span>2024-07-9 </span>
+                                    <span class="two" link="https://news.gzhu.edu.cn/info/1002/26368.htm">校党委常委会传达学习习近平总书记在中共中央政治局第十五次集体学习时的重要讲话精神</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <!-- <span>
+                                        <b>7</b>
+                                    </span> -->
+                                    <span>2024-07-9</span>
+                                    <span class="two" link="https://news.gzhu.edu.cn/info/1002/26362.htm">【党纪学习教育】我校召开领导干部警示教育会暨推动党纪学习教育走深走实工作会议</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <!-- <span>
+                                        <b>8</b>
+                                    </span> -->
+                                    <span>2024-07-9</span>
+                                    <span class="two" link="https://news.gzhu.edu.cn/info/1002/26364.htm">全国第七届大学生艺术展演我校再创佳绩</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <!-- <span>
+                                        <b>9</b>
+                                    </span> -->
+                                    <span>2024-07-8</span>
+                                    <span class="two" link="https://news.gzhu.edu.cn/info/1002/26363.htm ">我校荔湾研究院/研究生院与音乐舞蹈学院举办“舞动青春 美荔同行”专场文艺晚会</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <!-- <span>
+                                        <b>10</b>
+                                    </span> -->
+                                    <span>2024-07-8 </span>
+                                    <span class="two" link="https://news.gzhu.edu.cn/info/1002/26353.htm">2024年粤港澳大湾区人工智能产学研合作创新大会举行</span>
+                                </div>
+                            </li>
+                            
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="left-cen">
+                <div class="title">24级研究生来源占比</div>
+                <div id="chart6" class="allnav"></div>
+            </div>
+
+            <div class="left-bottom">
+                <div class="title">24级本科学生年龄占比</div>
+                <div class="bottom-b">
+                    <div id="chart3" class="allnav"></div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="center-cen fl">
+            <div class="cen-top">
+                <div class="top-bottom">
+                    <div id="chart1" class="allnav"></div>
+                </div>
+
+
+            </div>
+            <div class="cen-bottom">
+                <div class="title">各年级人数级男女占比</div>
+                <div class="bottom-b">
+                    <div id="chart4" class="allnav"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="center-right fr">
+            <div class="right-top">
+                <div class="title">研究生新生最多的学院（前十）</div>
+
+                <div class="echart wenzi">
+                    <div class="gun">
+                        <span>排名</span>
+                        <span>学院</span>
+                        <span>人数</span>
+                    </div>
+                    <div id="FontScroll" class="myscroll">
+                        <ul>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <span>
+                                        <b>1</b>
+                                    </span>
+                                    <span>土木与交通工程学院</span>
+                                    <span>452</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <span>
+                                        <b>2</b>
+                                    </span>
+                                    <span>管理学院（旅游学院）</span>
+                                    <span>356</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <span>
+                                        <b>3</b>
+                                    </span>
+                                    <span>网络空间安全学院</span>
+                                    <span>246</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <span>
+                                        <b>4</b>
+                                    </span>
+                                    <span>教育学院（师范学院）</span>
+                                    <span>235</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <span>
+                                        <b>5</b>
+                                    </span>
+                                    <span>计算机科学与网络工程</span>
+                                    <span>222</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <span>
+                                        <b>6</b>
+                                    </span>
+                                    <span>经济与统计学院</span>
+                                    <span>153</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <span>
+                                        <b>7</b>
+                                    </span>
+                                    <span>生命科学学院</span>
+                                    <span>131</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <span>
+                                        <b>8</b>
+                                    </span>
+                                    <span>化学化工学院</span>
+                                    <span>130</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <span>
+                                        <b>9</b>
+                                    </span>
+                                    <span>环境科学与工程学院</span>
+                                    <span>126</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fontInner clearfix">
+                                    <span>
+                                        <b>10</b>
+                                    </span>
+                                    <span>人文学院</span>
+                                    <span>121</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+            <div class="right-cen">
+                <div class="title">科研成果统计</div>
+                <div id="chart2" class="allnav"></div>
+            </div>
+            <div class="right-bottom">
+                <div class="title">各校区人数</div>
+                <div class="chat">
+                    <div id="chart5" class="allnav"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+$('.left-top span').click(function(){
+
+    var i= $(this).attr("value");
+    var link= $(this).attr("link");
+    if(i!=undefined){
+        var xwurl = '新闻'+i+'.html';
+    //console.log(xwurl);
+        window.open(xwurl,'newwindow','height=1000,width="100%",toolbar=no,menubar=no,scrollbars=no,resizable=no,location=no,status=no') //写成一行\n-->
+    }else{
+        window.open(link,'newwindow','height=1000,width="100%",toolbar=no,menubar=no,scrollbars=no,resizable=no,location=no,status=no') //写成一行\n-->
+    }
+    
+})
+
+
+
+
+    //顶部时间
+    function getTime(){
+        var myDate = new Date();
+        var myYear = myDate.getFullYear(); //获取完整的年份(4位,1970-????)
+        var myMonth = myDate.getMonth()+1; //获取当前月份(0-11,0代表1月)
+        var myToday = myDate.getDate(); //获取当前日(1-31)
+        var myDay = myDate.getDay(); //获取当前星期X(0-6,0代表星期天)
+        var myHour = myDate.getHours(); //获取当前小时数(0-23)
+        var myMinute = myDate.getMinutes(); //获取当前分钟数(0-59)
+        var mySecond = myDate.getSeconds(); //获取当前秒数(0-59)
+        var week = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+        var nowTime;
+
+        nowTime = myYear+'-'+fillZero(myMonth)+'-'+fillZero(myToday)+'&nbsp;&nbsp;'+fillZero(myHour)+':'+fillZero(myMinute)+':'+fillZero(mySecond)+'&nbsp;&nbsp;'+week[myDay]+'&nbsp;&nbsp;';
+        //console.log(nowTime);
+        $('#time').html(nowTime);
+    };
+    function fillZero(str){
+        var realNum;
+        if(str<10){
+            realNum	= '0'+str;
+        }else{
+            realNum	= str;
+        }
+        return realNum;
+    }
+    setInterval(getTime,1000);
+
+</script>
+
+</body>
+</html>

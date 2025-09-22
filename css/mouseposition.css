@@ -1,0 +1,46 @@
+.energy-item {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    padding-left: 60px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    z-index: 4000;
+}
+
+.energy-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 68px;
+    height: 68px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    text-align: center;
+    line-height: 68px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.energy-item-first {
+    margin: 20px 0 16px;
+}
+
+.energy-item-first::before{
+    content: '\4f4d\7f6e';
+    /*background-image: url('../img/image87.png');*/
+    background-image: url('../img/鼠标位置1.png');
+}
+
+
+.energy-value {
+    height: 30px;
+    line-height: 30px;
+    padding-left: 36px;
+    justify-content: flex-start;
+    background-size: 100% 100%;
+    background-repeat: no-repeat ;
+    background-image: url('../img/鼠标位置2.png');
+}

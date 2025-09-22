@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>校园监控</title>
+    <link rel="stylesheet" href="css/base.css">
+    <!-- <link href="css/zTreeStyle/zTreeStyle.css" rel="stylesheet" type="text/css" /> -->
+       <!-- 引入 layui.css -->
+    <link href="//unpkg.com/layui@2.9.16/dist/css/layui.css" rel="stylesheet">
+    <!-- 引入 layui.js -->
+    <script src="//unpkg.com/layui@2.9.16/dist/layui.js"></script>
+    <script src="js2/jquery/jQuery-2.2.0.min.js"></script>
+        
+    <script src="js2/time.js"></script>
+    <script src="js2/echarts-all.js"></script>
+    <script src="js2/base.js"></script>
+    <script type="text/javascript" include="echarts"  src="dist/leaflet/include-leaflet.js" ></script>
+    <script src="js2/video_control.js"></script>
+    <script src="libs/leaflet/plugins/leaflet.draw/leaflet.draw.js"></script>   
+    <script src="libs/leaflet/plugins/Leaflet.NavBar-master/src/Leaflet.NavBar.js"></script>
+    <link rel="stylesheet" href="libs/leaflet/plugins/Leaflet.NavBar-master/src/Leaflet.NavBar.css">
+    <!-- <script src="js2/ztree/jquery.ztree.all-3.5.js"></script>
+    <script src="js2/listTree.js"></script> -->
+
+</head>
+<style>
+    .header .text_right{
+        width: 25%;
+        height: 7.0rem;
+        color: white;
+        font-size: large;
+    /*    border: 1px solid green;*/
+        text-align: center;
+        line-height: 5.0rem;
+    }
+    div.layui-layer {
+        left: 65% !important;
+    }
+
+</style>
+<body>
+    
+</head>
+<body>
+<!--顶部-->
+<header class="header left">
+    <div class="left nav">
+        <ul>
+            <li ><i class="nav_1"></i><a href="dataview.html">数据概览</a> </li>
+            <li class="nav_active"><i class="nav_2"></i><a href="videoContrl.html">校园监控</a> </li>
+            <li><i class="nav_3"></i><a href="map.html">地图界面</a> </li>
+        </ul>
+    </div>
+    <div class="header_center left">
+        <h2><strong>智慧校园综合服务平台</strong></h2>
+        <p class="color_font"><small>Smart Campus Integrated Service Platform</small></p>
+    </div>
+    <div class="right nav text_right" id="time"></div>
+   
+</header>
+<!--内容部分-->
+<div class="con1 left" id="video_control">
+  
+    <div class="left video_center">
+        <video controls="controls" src="video/生活区北门.mp4" autoplay muted loop></video>
+        <video controls="controls" class="magin_left" src="video/东门.mp4" autoplay muted loop></video>
+        <video controls="controls" class="magin_top" src="video/东2门.mp4" autoplay muted loop></video>
+        <video controls="controls" class="magin_top magin_left" src="video/南门.mp4" autoplay muted loop></video>
+        <video controls="controls" class="magin_top" src="video/东1门.mp4" autoplay muted loop></video>
+        <video controls="controls" class="magin_top magin_left" src="video/西北门.mp4" autoplay muted loop></video>
+        <video controls="controls" class="magin_top" src="video/西区东门.mp4" autoplay muted loop></video>
+        <video controls="controls" class="magin_top magin_left" src="video/西门.mp4" autoplay muted loop></video>
+    </div>
+    <div class="right video_right" id="map"></div>
+
+
+
+</div>
+
+
+</body>
+</html>
